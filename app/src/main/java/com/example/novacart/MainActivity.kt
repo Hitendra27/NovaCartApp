@@ -43,8 +43,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             NovaCartTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "NovaCart",
+//                    Greeting(
+//                        name = "NovaCart",
+//                        modifier = Modifier.padding(innerPadding)
+//                    )
+                   // innerPadding ->
+                    FavouriteExample(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -152,11 +156,17 @@ fun FavouriteButton() {
 }
 
 @Composable
-fun CounterExample() {
+fun CounterExample(
+    modifier: Modifier = Modifier
+) {
 
     var count by remember {
         mutableStateOf(10)
     }
+
+    Column(
+        modifier = modifier
+    ) {
 
     Text(
         text = "Count: $count"
@@ -168,6 +178,38 @@ fun CounterExample() {
         }
     ) {
         Text("Increase")
+    }
+}
+}
+
+@Composable
+fun FavouriteExample(
+    modifier: Modifier = Modifier
+) {
+
+    var isFavourite by remember {
+        mutableStateOf(false)
+    }
+
+    Column(
+        modifier = modifier
+    ) {
+
+        Text(
+            text = if (isFavourite) {
+                "❤️ Product saved"
+            } else {
+                "♡ Save product"
+            }
+        )
+
+        Button(
+            onClick = {
+                isFavourite = !isFavourite
+            }
+        ) {
+            Text("Toggle Favourite")
+        }
     }
 }
 
