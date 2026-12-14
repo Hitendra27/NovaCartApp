@@ -213,6 +213,43 @@ fun FavouriteExample(
     }
 }
 
+@Composable
+fun FavoriteButton(
+    isFavourite: Boolean,
+    onFavouriteClick: () -> Unit
+) {
+    if (isFavourite) {
+        "❤️ Product saved"
+    } else {
+        "♡ Save product"
+    }
+
+    Button(
+        onClick = {
+            onFavouriteClick
+        }
+    ) {
+        Text("Toggle Favourite")
+    }
+
+}
+
+@Composable
+fun ProductScreen() {
+
+    var isFavourite by remember {
+        mutableStateOf(false)
+    }
+
+    Button(
+        onClick = {
+            isFavourite
+        }
+    ) {
+
+    }
+}
+
 @Preview(showBackground = false)
 @Composable
 fun GreetingPreview() {
