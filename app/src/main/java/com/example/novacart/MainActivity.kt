@@ -30,11 +30,16 @@ import com.example.novacart.ui.theme.NovaCartTheme
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Button
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.IconButton
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,12 +48,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             NovaCartTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//                    Greeting(
-//                        name = "NovaCart",
-//                        modifier = Modifier.padding(innerPadding)
-//                    )
-                   // innerPadding ->
-                    FavouriteExample(
+                    Greeting(
+                        name = "NovaCart",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -112,6 +113,11 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun ProductCard(product: Product) {
+
+    var isFavourite by remember {
+        mutableStateOf(false)
+    }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -129,72 +135,130 @@ fun ProductCard(product: Product) {
                     .height(160.dp),
                 contentScale = ContentScale.Fit,
             )
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+
             Text(
                 product.name,
                 fontSize = 20.sp,
                 color = Color(0xFF263238),
                 fontWeight = FontWeight.Bold
             )
+
+                IconButton(
+                    onClick = {
+                        isFavourite = !isFavourite
+                    }
+                ) {
+                    Icon(
+                        imageVector = if (isFavourite) {
+                            Icons.Filled.Favorite
+                        } else {
+                            Icons.Outlined.FavoriteBorder
+                        },
+                        contentDescription = "Favourite",
+                        tint = if (isFavourite) {
+                            Color(0xFF3E5F44)
+                        } else {
+                            Color.Gray
+                        }
+                    )
+                }
+        }
             Text(
                 product.price,
                 color = Color(0xFF263238)
             )
+
+            Text(
+                text = if (isFavourite) {
+                    "❤\uFE0F Product saved"
+                } else {
+                    "♡ Save product"
+                }
+            )
         }
     }
-}
 
-@Composable
-fun FavouriteButton() {
+    @Composable
+    fun FavouriteButton() {
 
-    var isFavourite by remember {
-        mutableStateOf(false)
-    }
-
-    Text(
-        text = if (isFavourite)  "❤️" else "♡"
-    )
-}
-
-@Composable
-fun CounterExample(
-    modifier: Modifier = Modifier
-) {
-
-    var count by remember {
-        mutableStateOf(10)
-    }
-
-    Column(
-        modifier = modifier
-    ) {
-
-    Text(
-        text = "Count: $count"
-    )
-
-    Button(
-        onClick = {
-            count++
+        var isFavourite by remember {
+            mutableStateOf(false)
         }
-    ) {
-        Text("Increase")
-    }
-}
-}
 
-@Composable
-fun FavouriteExample(
-    modifier: Modifier = Modifier
-) {
-
-    var isFavourite by remember {
-        mutableStateOf(false)
+        Text(
+            text = if (isFavourite) "❤️" else "♡"
+        )
     }
 
-    Column(
-        modifier = modifier
+    @Composable
+    fun CounterExample(
+        modifier: Modifier = Modifier
     ) {
 
+        var count by remember {
+            mutableStateOf(10)
+        }
+
+        Column(
+            modifier = modifier
+        ) {
+
+            Text(
+                text = "Count: $count"
+            )
+
+            Button(
+                onClick = {
+                    count++
+                }
+            ) {
+                Text("Increase")
+            }
+        }
+    }
+
+    @Composable
+    fun FavouriteExample(
+        modifier: Modifier = Modifier
+    ) {
+
+        var isFavourite by remember {
+            mutableStateOf(false)
+        }
+
+        Column(
+            modifier = modifier
+        ) {
+
+            Text(
+                text = if (isFavourite) {
+                    "❤️ Product saved"
+                } else {
+                    "♡ Save product"
+                }
+            )
+
+            Button(
+                onClick = {
+                    isFavourite = !isFavourite
+                }
+            ) {
+                Text("Toggle Favourite")
+            }
+        }
+    }
+
+    @Composable
+    fun FavoriteButton(
+        isFavourite: Boolean,
+        onFavouriteClick: () -> Unit
+    ) {
         Text(
             text = if (isFavourite) {
                 "❤️ Product saved"
@@ -205,48 +269,27 @@ fun FavouriteExample(
 
         Button(
             onClick = {
-                isFavourite = !isFavourite
+                onFavouriteClick()
             }
         ) {
             Text("Toggle Favourite")
         }
-    }
-}
 
-@Composable
-fun FavoriteButton(
-    isFavourite: Boolean,
-    onFavouriteClick: () -> Unit
-) {
-    if (isFavourite) {
-        "❤️ Product saved"
-    } else {
-        "♡ Save product"
     }
 
-    Button(
-        onClick = {
-            onFavouriteClick
+    @Composable
+    fun ProductScreen() {
+
+        var isFavourite by remember {
+            mutableStateOf(false)
         }
-    ) {
-        Text("Toggle Favourite")
-    }
 
-}
-
-@Composable
-fun ProductScreen() {
-
-    var isFavourite by remember {
-        mutableStateOf(false)
-    }
-
-    Button(
-        onClick = {
-            isFavourite
-        }
-    ) {
-
+        FavoriteButton(
+            isFavourite = isFavourite,
+            onFavouriteClick = {
+                isFavourite = !isFavourite
+            }
+        )
     }
 }
 
