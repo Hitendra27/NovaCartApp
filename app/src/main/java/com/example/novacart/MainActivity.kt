@@ -112,11 +112,11 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun ProductCard(product: Product) {
-
-    var isFavourite by remember {
-        mutableStateOf(false)
-    }
+fun ProductCard(
+    product: Product,
+    isFavourite: Boolean,
+    onFavouriteClick: () -> Unit
+) {
 
     Card(
         modifier = Modifier
@@ -151,7 +151,7 @@ fun ProductCard(product: Product) {
 
                 IconButton(
                     onClick = {
-                        isFavourite = !isFavourite
+                        onFavouriteClick()
                     }
                 ) {
                     Icon(
